@@ -1,0 +1,42 @@
+САЙТ МУЗЕЯ «БЕЛАРУСКАЯ ХАТКА» — ССЫЛКИ И ДОСТУПЫ
+==================================================
+
+РАБОТАЮЩИЙ САЙТ (основной, публичный)
+https://belarusian-hatka.infinityfreeapp.com
+
+АДМИНИСТРАТИВНАЯ ПАНЕЛЬ WORDPRESS
+https://belarusian-hatka.infinityfreeapp.com/wp-admin/
+Логин:  museum
+Пароль: HatkaMuzej-2026-Grodno
+
+ЛОКАЛЬНАЯ КОПИЯ (OSPanel, только для отладки)
+http://museum.local
+http://museum.local/wp-admin/
+
+РЕПОЗИТОРИЙ GITHUB
+https://github.com/vadimmm34/Praktica-TRPO
+
+ПРОТОТИП FIGMA
+https://www.figma.com/design/kpvbjolgrPPF4ejArlmPPc/Untitled?node-id=0-1&t=EwKVM2MyzGTTUjG8-1
+
+ВИРТУАЛЬНАЯ ЭКСКУРСИЯ
+https://belarusian-hatka.infinityfreeapp.com/virtual/
+
+КОНТАКТЫ МУЗЕЯ (на сайте)
+Телефон: +375 29 220 44 43
+E-mail: sch35@oktobrgrodno.gov.by
+
+ИСПОЛЬЗУЕМЫЕ РЕСУРСЫ
+WordPress:                    https://wordpress.org
+Elementor:                    https://elementor.com
+Ultimate Addons for Elementor: https://ultimateelementor.com
+Hello Elementor:              https://elementor.com/products/hello-elementor
+OSPanel:                      https://ospanel.io
+phpMyAdmin:                   https://www.phpmyadmin.net
+InfinityFree:                 https://www.infinityfree.com
+
+ДОКУМЕНТАЦИЯ
+Документация проекта (полная) - итоговая.docx / .pdf — 35 страниц
+Приложения - исправленные.docx / .pdf — 11 страниц
+ЛР23 Тестирование и отладка ПО - отчёт (исправленный).docx / .pdf — 6 страниц
+Обозначение документа: УП ТРПО 5-04-0612-02.45.09.26 ПЗ

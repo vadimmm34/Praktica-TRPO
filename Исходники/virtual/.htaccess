@@ -1,0 +1,12 @@
+# Виртуальный музей: всегда отдавать свежие HTML/JS/CSS/JSON, медиа кэшировать.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|js|json|css)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header unset Expires
+    Header set Pragma "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|gif|svg|mp4|webm|ogg|mp3|woff2?)$">
+    Header set Cache-Control "public, max-age=604800"
+    Header unset Expires
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,10 @@
+# служебные файлы ОС и временные файлы Word
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*
+*.tmp
+*.log
+
+# локальная конфигурация WordPress (содержит реквизиты БД)
+wp-config.php

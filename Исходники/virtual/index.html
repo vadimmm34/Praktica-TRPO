@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0c0a">
+  <meta name="description" content="Виртуальный музей народного быта: 360° панорама этнографического зала, коллекция экспонатов и видеоэкскурсия.">
+  <title>Музей народного быта — виртуальная экскурсия</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <path d="M8 5.5v13l11-6.5z"></path>
+  </symbol>
+  <symbol id="i-help" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.6"></path>
+    <path d="M12 17.2h.01"></path>
+  </symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24">
+    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path>
+  </symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24">
+    <path d="M20 11a8 8 0 1 0-2.3 6.7"></path>
+    <path d="M20 4v7h-7"></path>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14"></path>
+  </symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24">
+    <path d="M5 12h14"></path>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18"></path>
+  </symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24">
+    <path d="M19 12H5M11 6l-6 6 6 6"></path>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24">
+    <path d="M5 12h14M13 6l6 6-6 6"></path>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24">
+    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"></path>
+    <circle cx="12" cy="12" r="2.7"></circle>
+  </symbol>
+  <symbol id="i-drag" viewBox="0 0 24 24">
+    <path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V11M11 10V5.5a1.5 1.5 0 0 1 3 0V10M14 10V6.5a1.5 1.5 0 0 1 3 0V13M17 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.7-2.3L4 14.5a1.7 1.7 0 0 1 2.6-2.1L8 14"></path>
+  </symbol>
+</svg>
+
+<div id="app">
+  <canvas id="scene-canvas"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="hotspots" class="hotspots"></div>
+  <div class="scene-fade" id="scene-fade" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#" id="brand" aria-label="В начало" data-i18n-aria="brandAria">
+      <span class="brand-mark">М</span>
+      <span class="brand-text">
+        <span class="brand-title" id="museum-title">Музей народного быта</span>
+        <span class="brand-subtitle" id="museum-subtitle">Виртуальная экскурсия</span>
+      </span>
+    </a>
+    <nav class="top-actions" aria-label="Разделы музея" data-i18n-aria="navAria">
+      <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-aria="langAria">
+        <button class="lang-btn is-active" type="button" data-lang="ru" lang="ru" title="Русский язык" aria-pressed="true">Рус</button>
+        <button class="lang-btn" type="button" data-lang="be" lang="be" title="Беларуская мова" aria-pressed="false">Бел</button>
+      </div>
+      <button class="action" id="btn-gallery" type="button" aria-label="Экспонаты" data-i18n-aria="btnGallery">
+        <svg class="icon"><use href="#i-grid"></use></svg>
+        <span data-i18n="btnGallery">Экспонаты</span>
+      </button>
+      <button class="action" id="btn-video" type="button" aria-label="Видео" data-i18n-aria="btnVideo">
+        <svg class="icon"><use href="#i-play"></use></svg>
+        <span data-i18n="btnVideo">Видео</span>
+      </button>
+      <button class="action action--icon" id="btn-help" type="button" aria-label="Как управлять" data-i18n-aria="btnHelp">
+        <svg class="icon"><use href="#i-help"></use></svg>
+      </button>
+      <button class="action action--icon" id="btn-fullscreen" type="button" aria-label="На весь экран" data-i18n-aria="btnFullscreen">
+        <svg class="icon"><use href="#i-expand"></use></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="scene-caption" id="scene-caption">
+    <span class="scene-kicker"><span class="live-dot"></span> <span data-i18n="sceneKicker">360° панорама</span></span>
+    <h2 id="scene-name">Этнографический зал</h2>
+  </div>
+
+  <div class="side-controls" id="side-controls" aria-label="Управление панорамой" data-i18n-aria="sideControlsAria">
+    <button class="round-btn" id="btn-zoom-in" type="button" aria-label="Приблизить" data-i18n-aria="zoomIn">
+      <svg class="icon"><use href="#i-plus"></use></svg>
+    </button>
+    <button class="round-btn" id="btn-zoom-out" type="button" aria-label="Отдалить" data-i18n-aria="zoomOut">
+      <svg class="icon"><use href="#i-minus"></use></svg>
+    </button>
+    <button class="round-btn" id="btn-rotate" type="button" aria-label="Автоповорот" aria-pressed="false" data-i18n-aria="rotate">
+      <svg class="icon"><use href="#i-rotate"></use></svg>
+    </button>
+  </div>
+
+  <div class="drag-hint" id="drag-hint">
+    <svg class="icon"><use href="#i-drag"></use></svg>
+    <span data-i18n="dragHint">Перетаскивайте, чтобы осмотреться</span>
+  </div>
+
+  <footer class="dock" id="dock">
+    <div class="dock-inner">
+      <div class="dock-head">
+        <span class="dock-title" data-i18n="dockTitle">В зале</span>
+        <button class="dock-all" id="btn-dock-all" type="button">
+          <span data-i18n="dockAll">Смотреть все</span>
+          <svg class="icon"><use href="#i-arrow-right"></use></svg>
+        </button>
+      </div>
+      <div class="filmstrip" id="filmstrip" role="list"></div>
+    </div>
+  </footer>
+
+  <section class="intro" id="intro" aria-label="Начало экскурсии" data-i18n-aria="introAria">
+    <div class="intro-bg" id="intro-bg"></div>
+    <div class="intro-shade"></div>
+    <div class="lang-switch lang-switch--intro" role="group" aria-label="Язык сайта" data-i18n-aria="langAria">
+      <button class="lang-btn is-active" type="button" data-lang="ru" lang="ru" title="Русский язык" aria-pressed="true">Рус</button>
+      <button class="lang-btn" type="button" data-lang="be" lang="be" title="Беларуская мова" aria-pressed="false">Бел</button>
+    </div>
+    <div class="intro-content">
+      <span class="intro-badge"><span class="badge-dot"></span> <span data-i18n="introBadge">360° · виртуальный музей</span></span>
+      <h1 id="intro-title">Добро пожаловать в музей</h1>
+      <p id="intro-text">Перед вами этнографический зал. Осмотритесь, нажмите на светящиеся точки и загляните в видеоэкскурсию.</p>
+      <button class="btn-primary" id="btn-enter" type="button">
+        <span data-i18n="btnEnter">Начать экскурсию</span>
+        <svg class="icon"><use href="#i-arrow-right"></use></svg>
+      </button>
+      <div class="intro-meta" id="intro-meta">
+        <span>9 экспонатов</span>
+        <span>2 видео</span>
+        <span>1 зал</span>
+      </div>
+      <p class="intro-hint" data-i18n="introHint">Перетаскивайте мышью или пальцем · колесо — приблизить</p>
+    </div>
+    <div class="intro-footer">
+      <span id="intro-credits">Этнографическая экспозиция · 2026</span>
+      <span data-i18n="footerNote">Из архивных фотографий и видео</span>
+    </div>
+  </section>
+
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="loader-mark">М</div>
+    <div class="loader-title" id="loader-title">Музей народного быта</div>
+    <div class="loader-bar"><div class="loader-progress" id="loader-progress"></div></div>
+    <div class="loader-status" id="loader-status" data-i18n="loaderStatus">Загружаем панораму…</div>
+  </div>
+
+  <div class="modal" id="modal-exhibit" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <article class="exhibit-card" role="dialog" aria-modal="true" aria-labelledby="exhibit-title">
+      <button class="modal-close" type="button" data-close aria-label="Закрыть" data-i18n-aria="closeAria">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+      <div class="exhibit-media">
+        <img id="exhibit-image" alt="">
+        <span class="exhibit-category" id="exhibit-category"></span>
+      </div>
+      <div class="exhibit-body">
+        <span class="eyebrow" id="exhibit-counter"></span>
+        <h2 id="exhibit-title"></h2>
+        <p class="exhibit-lead" id="exhibit-lead"></p>
+        <p class="exhibit-text" id="exhibit-text"></p>
+        <div class="exhibit-nav">
+          <button class="ghost-btn" id="exhibit-prev" type="button">
+            <svg class="icon"><use href="#i-arrow-left"></use></svg>
+            <span data-i18n="prev">Предыдущий</span>
+          </button>
+          <button class="ghost-btn" id="exhibit-next" type="button">
+            <span data-i18n="next">Следующий</span>
+            <svg class="icon"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="modal" id="modal-gallery" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+      <header class="panel-head">
+        <div>
+          <span class="eyebrow" data-i18n="galleryEyebrow">Коллекция</span>
+          <h2 id="gallery-title" data-i18n="galleryTitle">Экспонаты зала</h2>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="Закрыть" data-i18n-aria="closeAria">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="modal-video" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="video-panel" role="dialog" aria-modal="true" aria-labelledby="video-title">
+      <header class="panel-head">
+        <div>
+          <span class="eyebrow" data-i18n="videoEyebrow">Видеозал</span>
+          <h2 id="video-title" data-i18n="videoTitle">Видеоэкскурсия</h2>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="Закрыть" data-i18n-aria="closeAria">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="video-layout">
+        <div class="video-stage">
+          <div class="video-frame">
+            <video id="video-player" controls playsinline preload="metadata"></video>
+          </div>
+          <p class="video-caption" id="video-caption"></p>
+        </div>
+        <aside class="video-list" id="video-list" aria-label="Список видео" data-i18n-aria="videoListAria"></aside>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="modal-help" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="help-panel" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <header class="panel-head">
+        <div>
+          <span class="eyebrow" data-i18n="helpEyebrow">Подсказка</span>
+          <h2 id="help-title" data-i18n="helpTitle">Как осмотреться</h2>
+        </div>
+        <button class="modal-close" type="button" data-close aria-label="Закрыть" data-i18n-aria="closeAria">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="help-grid">
+        <div class="help-item">
+          <span class="help-icon"><svg class="icon"><use href="#i-drag"></use></svg></span>
+          <div><h3 data-i18n="help1Title">Поворачивайтесь</h3><p data-i18n="help1Text">Зажмите мышь или проведите пальцем по экрану. Стрелки на клавиатуре тоже работают.</p></div>
+        </div>
+        <div class="help-item">
+          <span class="help-icon"><svg class="icon"><use href="#i-plus"></use></svg></span>
+          <div><h3 data-i18n="help2Title">Приближайте</h3><p data-i18n="help2Text">Колесо мыши, кнопки «+» и «−» или щипок двумя пальцами.</p></div>
+        </div>
+        <div class="help-item">
+          <span class="help-icon"><svg class="icon"><use href="#i-eye"></use></svg></span>
+          <div><h3 data-i18n="help3Title">Открывайте экспонаты</h3><p data-i18n="help3Text">Светящиеся точки на панораме открывают карточку предмета с фотографией и описанием.</p></div>
+        </div>
+        <div class="help-item">
+          <span class="help-icon"><svg class="icon"><use href="#i-play"></use></svg></span>
+          <div><h3 data-i18n="help4Title">Смотрите видео</h3><p data-i18n="help4Text">Кнопка «Видео» вверху открывает видеоэкскурсию по залу.</p></div>
+        </div>
+      </div>
+      <div class="help-keys">
+        <span><kbd>←</kbd><kbd>→</kbd> <span data-i18n="keyTurn">поворот</span></span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="keyTilt">наклон</span></span>
+        <span><kbd>+</kbd><kbd>−</kbd> <span data-i18n="keyZoom">масштаб</span></span>
+        <span><kbd>F</kbd> <span data-i18n="keyFullscreen">полный экран</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="keyClose">закрыть</span></span>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/app.js?v=7"></script>
+</body>
+</html>
